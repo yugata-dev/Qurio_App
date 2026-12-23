@@ -216,7 +216,9 @@ const topicsConfig = {
   incorrectRate: { label: "Jawaban salah", color: "var(--chart-4)" },
 } satisfies ChartConfig;
 
-const mobileTopicColors = ["#dc2626", "#f59e0b", "#2563eb", "#16a34a", "#db2777"] as const;
+const mobileTopicColors = ["var(--color-red-600)", "var(--color-amber-500)", "var(--color-blue-600)", "var(--color-green-600)", "var(--color-pink-600)"] as const;
+
+const mobileTopicColorClasses = ["bg-red-600", "bg-amber-500", "bg-blue-600", "bg-green-600", "bg-pink-600"] as const;
 
 // -------------------------------------------------------------
 // Komponen kecil yang dapat dipakai ulang
@@ -1071,7 +1073,7 @@ function AnalyticsPage() {
         {overviewItems.map(({ label, value, detail, compact, metric, actual }) => (
           <Card
             key={label}
-            className="rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none"
+            className="rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none"
           >
             <CardHeader className="p-5 pb-0">
               <CardTitle className="flex items-center gap-1 text-[13px] font-medium text-muted-foreground">
@@ -1116,7 +1118,7 @@ function AnalyticsPage() {
       </div>
 
       {/* Ringkasan insight kelas berbasis aturan. */}
-      <Card className="mt-6 rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none">
+      <Card className="mt-6 rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none">
         <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
           <CardTitle className="text-base font-semibold text-foreground">
             <span className="flex items-center gap-2"><IconBulb className="size-4 text-muted-foreground" />Ringkasan Kelas <MetricInfo metric="classSummary" actual={`${classNarrative.goodNews.join(". ")}. ${classNarrative.attention} ${classNarrative.action.join(" ")}`} /></span>
@@ -1180,7 +1182,7 @@ function AnalyticsPage() {
       {summary &&
         summary.attendanceBreakdown &&
         summary.attendanceBreakdown.length > 0 && (
-          <Card className="mt-6 rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none">
+          <Card className="mt-6 rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none">
             <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
               <CardTitle className="text-base font-semibold text-foreground">
                 <span className="inline-flex items-center gap-1.5">Kehadiran per Sesi <MetricInfo metric="attendanceBySession" actual={summary.attendanceBreakdown.map((item) => `${item.joined}/${item.classSize}`).join(", ")} /></span>
@@ -1238,7 +1240,7 @@ function AnalyticsPage() {
         )}
 
       {/* Skor rata-rata kuis per sesi. */}
-      <Card className="mt-6 rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none">
+      <Card className="mt-6 rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none">
         <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
           <CardTitle className="text-base font-semibold text-foreground">
             <span className="inline-flex items-center gap-1.5">Skor Rata-rata per Sesi <MetricInfo metric="scoreBySession" actual={scoreBySession.slice(0, 3).map((item) => `${item.sessionTitle}: ${item.correctAnswers}/${item.totalAnswers}`).join(" · ")} /></span>
@@ -1301,14 +1303,14 @@ function AnalyticsPage() {
                   {scoreBySession.map((session) => (
                     <Cell
                       key={session.sessionId}
-                      fill={
+                      className={
                         session.avgScore >= 80
-                          ? "#10b981"
+                          ? "fill-emerald-500"
                           : session.avgScore >= ANALYTICS_THRESHOLDS.passingScore
-                            ? "#3b82f6"
+                            ? "fill-blue-500"
                             : session.avgScore >= ANALYTICS_THRESHOLDS.lowScore
-                              ? "#f59e0b"
-                              : "#dc2626"
+                              ? "fill-amber-500"
+                              : "fill-red-600"
                       }
                     />
                   ))}
@@ -1337,7 +1339,7 @@ function AnalyticsPage() {
       </Card>
 
       {/* Topik tersulit berdasarkan persentase jawaban salah. */}
-      <Card className="mt-6 rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none">
+      <Card className="mt-6 rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none">
         <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
           <CardTitle className="text-base font-semibold text-foreground">
             <span className="inline-flex items-center gap-1.5">Topik Paling Sulit <MetricInfo metric="hardestTopics" actual={topTopics.slice(0, ANALYTICS_THRESHOLDS.maximumTopicsDisplayed).map((topic) => `${topic.incorrectAnswers}/${topic.totalAnswers} jawaban salah`).join("; ")} /></span>
@@ -1374,8 +1376,7 @@ function AnalyticsPage() {
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-1 size-2.5 rounded-full"
-                        style={{ backgroundColor: mobileTopicColors[index % mobileTopicColors.length] }}
+                        className={`mt-1 size-2.5 rounded-full ${mobileTopicColorClasses[index % mobileTopicColorClasses.length]}`}
                       />
                       <span className="min-w-0">
                         <span className="block break-words text-sm font-medium leading-snug text-foreground">{topic.questionText}</span>
@@ -1452,12 +1453,12 @@ function AnalyticsPage() {
                     {topTopics.slice(0, ANALYTICS_THRESHOLDS.maximumTopicsDisplayed).map((topic) => (
                       <Cell
                         key={topic.questionId}
-                        fill={
+                        className={
                           topic.incorrectRate >= ANALYTICS_THRESHOLDS.highErrorColor
-                            ? "#dc2626"
+                            ? "fill-red-600"
                             : topic.incorrectRate >= ANALYTICS_THRESHOLDS.mediumErrorColor
-                              ? "#f59e0b"
-                              : "#eab308"
+                              ? "fill-amber-500"
+                              : "fill-yellow-500"
                         }
                       />
                     ))}
@@ -1486,7 +1487,7 @@ function AnalyticsPage() {
       </Card>
 
       {/* Leaderboard global siswa. */}
-      <Card id="students-needing-attention" className={cn("mt-6 scroll-mt-24 rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] transition-shadow duration-300 dark:shadow-none sm:scroll-mt-28", highlightAttention && "ring-2 ring-primary ring-offset-2")}>
+      <Card id="students-needing-attention" className={cn("mt-6 scroll-mt-24 rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 transition-shadow duration-300 dark:shadow-none sm:scroll-mt-28", highlightAttention && "ring-2 ring-primary ring-offset-2")}>
         <CardHeader className="grid-cols-1 p-5 pb-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-6 sm:pb-0">
           <div className="min-w-0">
             <div className="flex items-center gap-2">

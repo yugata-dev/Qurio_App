@@ -142,7 +142,7 @@ const PollCard = memo(function PollCard({
   );
 
   return (
-    <Card className="rounded-[20px] border-foreground/15 py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none">
+    <Card className="rounded-[20px] border-foreground/15 py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none">
       <CardContent className="p-5 sm:p-6">
         <div className="min-w-0">
           <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -592,7 +592,7 @@ function SessionPage() {
           </div>
         )}
 
-        <Card className="rounded-[20px] border-foreground/15 py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none">
+        <Card className="rounded-[20px] border-foreground/15 py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none">
           <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
             <CardTitle className="text-base font-semibold">
               Aktivitas sesi

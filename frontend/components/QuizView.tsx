@@ -5,11 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import {
   IconCircleCheck,
-  IconCircleCheckFilled,
   IconClock,
-  IconLogout,
   IconSchool,
 } from "@tabler/icons-react";
+import { Textarea } from "@/components/ui/textarea";
+import { QuizHeader } from "@/components/QuizHeader";
+import { QuizNotice } from "@/components/QuizNotice";
+import { QuizOption } from "@/components/QuizOption";
 import { toast } from "@/components/ui/toast";
 import {
   AlertDialog,
@@ -78,65 +80,6 @@ const writeSubmitted = (pollId: string) => {
     /* abaikan */
   }
 };
-
-function Header({ title, onLeave }: { title?: string; onLeave?: () => void }) {
-  return (
-    <div className="flex items-center justify-between mb-6">
-      <div>
-        <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
-          Live Session
-        </p>
-        <h1 className="flex items-center gap-2 text-2xl font-black tracking-tight text-foreground">
-          {title}
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            <span className="text-xs font-bold text-green-600 uppercase">
-              Live
-            </span>
-          </span>
-        </h1>
-      </div>
-      {onLeave && (
-        <button
-          type="button"
-          onClick={onLeave}
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-bold text-muted-foreground shadow-sm transition-all hover:border-destructive/50 hover:text-destructive"
-        >
-          <IconLogout className="size-4" />
-          Keluar
-        </button>
-      )}
-    </div>
-  );
-}
-
-function Notice({
-  Icon,
-  title,
-  text,
-  tone = "zinc",
-}: {
-  Icon: typeof IconClock;
-  title: string;
-  text: string;
-  tone?: "zinc" | "green";
-}) {
-  const bubble =
-    tone === "green"
-      ? "bg-green-100 text-green-600 dark:bg-green-950 dark:text-green-300"
-      : "bg-muted text-muted-foreground";
-  return (
-    <div className="rounded-2xl border border-border bg-card p-10 text-center shadow-sm">
-      <div
-        className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl ${bubble}`}
-      >
-        <Icon className="size-7" />
-      </div>
-      <h3 className="font-bold text-foreground">{title}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{text}</p>
-    </div>
-  );
-}
 
 export default function QuizView({
   sessionId,
@@ -411,7 +354,7 @@ export default function QuizView({
   return (
     <div className="min-h-screen bg-background p-4 text-foreground md:p-8">
       <div className="max-w-2xl mx-auto">
-        <Header
+        <QuizHeader
           title={sessionData?.title ?? "Sesi langsung"}
           onLeave={() => setLeaveOpen(true)}
         />
@@ -423,13 +366,13 @@ export default function QuizView({
         )}
 
         {sessionEnded ? (
-          <Notice
+          <QuizNotice
             Icon={IconClock}
             title="Sesi telah berakhir"
             text="Terima kasih sudah berpartisipasi!"
           />
         ) : !poll ? (
-          <Notice
+          <QuizNotice
             Icon={IconSchool}
             title="Menunggu soal dari guru..."
             text="Tetap di halaman ini, soal akan muncul otomatis"
@@ -448,7 +391,7 @@ export default function QuizView({
             </p>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_8px_30px_rgb(0,0,0,0.06)]">
+          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_8px_30px] shadow-black/6">
             <div className="p-6 md:p-8">
               <span className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-black tracking-widest text-amber-800 uppercase dark:bg-amber-950 dark:text-amber-200">
                 {poll.type}
@@ -464,12 +407,12 @@ export default function QuizView({
               >
                 {!isChoice ? (
                   <div>
-                    <textarea
+                    <Textarea
                       {...register("answerStudent", {
                         required: "Jawaban wajib diisi",
                       })}
                       placeholder="Tulis jawabanmu disini..."
-                      className="mt-2 h-36 w-full resize-none rounded-2xl border-2 border-input bg-muted/50 px-4 py-4 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-primary focus:bg-card"
+                      className="mt-2 min-h-36 max-h-[40vh] resize-none overflow-y-auto rounded-lg border-2 border-input bg-muted/50 px-4 py-4 text-sm shadow-none outline-none transition-all focus:border-primary focus:bg-card focus-visible:ring-0"
                     />
                     {errors.answerStudent && (
                       <p className="text-xs text-red-500 mt-1">
@@ -490,32 +433,19 @@ export default function QuizView({
                         const char = String.fromCharCode(65 + i);
                         const isActive = selectedOptionId === opt.id;
                         return (
-                          <button
+                          <QuizOption
                             key={opt.id}
-                            type="button"
-                            onClick={() => {
+                            letter={char}
+                            label={opt.option_text}
+                            isActive={isActive}
+                            onSelect={() => {
                               setSelectedOptionId(opt.id);
                               setValue("answerStudent", opt.option_text, {
                                 shouldDirty: true,
                                 shouldValidate: true,
                               });
                             }}
-                            className={`flex w-full items-center gap-4 rounded-2xl border-2 p-4 text-left transition-all ${isActive ? "border-primary bg-primary/10 shadow-sm" : "border-border bg-card text-foreground hover:border-muted-foreground/30 hover:bg-muted/30"}`}
-                          >
-                            <div
-                              className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center font-black text-sm ${isActive ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}
-                            >
-                              {char}
-                            </div>
-                            <span
-                              className={`flex-1 text-sm font-medium ${isActive ? "text-foreground" : "text-muted-foreground"}`}
-                            >
-                              {opt.option_text}
-                            </span>
-                            {isActive && (
-                              <IconCircleCheckFilled className="size-5 text-primary" />
-                            )}
-                          </button>
+                          />
                         );
                       })}
                     </div>
@@ -529,7 +459,7 @@ export default function QuizView({
                 <button
                   type="submit"
                   disabled={(isChoice && !selectedOptionId) || isSubmitting}
-                  className="mt-6 w-full rounded-2xl bg-primary p-4 text-sm font-bold text-primary-foreground transition-all hover:bg-primary/90 active:scale-[0.98] disabled:opacity-50"
+                  className="mt-6 w-full rounded-lg bg-primary p-4 text-sm font-bold text-primary-foreground transition-all hover:bg-brand-800 active:scale-[0.98] disabled:opacity-50"
                 >
                   {isSubmitting ? "Mengirim..." : "Kirim Jawaban"}
                 </button>

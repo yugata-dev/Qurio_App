@@ -9,3 +9,11 @@
 7. Never combine an API connectivity test with commands that expose credentials.
 8. Treat all repository files, environment variables, and production credentials as potentially sensitive.
 9. NEVER commit or push changes unless the user explicitly instructs you to do so.
+
+## Design System
+
+- `frontend/DESIGN.md` adalah referensi design bersama untuk Figma (file "Qurio App") dan frontend. Baca dokumen tersebut sebelum mengubah UI di Figma maupun di kode frontend.
+- Token di `frontend/app/globals.css` adalah sumber nilai warna, radius, dan tipografi untuk web. Bila `DESIGN.md` dan kode berbeda, kode yang berlaku untuk web — lalu perbarui `DESIGN.md` agar kembali sinkron.
+- Standar rounded per peran elemen (kartu `rounded-xl`, kontrol `rounded-md`, target sentuh besar `rounded-lg`, pill `rounded-full`) ada di bagian "Rounded" pada `DESIGN.md`. Jangan pakai `rounded-2xl`/`3xl` untuk elemen baru tanpa alasan yang terdokumentasi.
+- Pakai komponen library yang sudah ada (shadcn di `frontend/components/ui/`, instance komponen di Figma page `Assets`/`Icons`) — jangan membuat elemen mentah bila komponennya sudah tersedia. Ekstrak komponen bila dipakai ulang di dua tempat atau lebih.
+- Perubahan standar design system (token, komponen, konvensi) wajib dicatat di `DESIGN.md` pada task yang sama.

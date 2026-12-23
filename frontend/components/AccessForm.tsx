@@ -67,7 +67,7 @@ export function AccessForm({ sessionId, onSuccess, className }: ParticipantFormP
     <form
       id="access"
       className={cn(
-        "mt-8 flex w-full max-w-lg flex-col gap-4 rounded-2xl border border-border bg-card px-5 py-6 text-left text-card-foreground shadow-[0_12px_36px_rgb(27_48_91/0.08)] dark:shadow-[0_16px_40px_rgb(0_0_0/0.28)] sm:w-4/5 sm:min-w-sm sm:px-8 sm:py-7",
+        "mt-8 flex w-full max-w-lg flex-col gap-4 rounded-2xl border border-border bg-card px-5 py-6 text-left text-card-foreground shadow-[0_12px_36px_rgb(27_48_91/0.08)] dark:shadow-[0_16px_40px] dark:shadow-black/28 sm:w-4/5 sm:min-w-sm sm:px-8 sm:py-7",
         className,
       )}
       onSubmit={handleSubmit(handleInputFormParticipant)}
@@ -97,7 +97,7 @@ export function AccessForm({ sessionId, onSuccess, className }: ParticipantFormP
           autoComplete="off"
           maxLength={6}
           placeholder="Masukkan kode akses"
-          className="h-16 w-full rounded-xl border border-input bg-background px-4 text-xl font-semibold tracking-[0.18em] text-foreground outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-base placeholder:font-normal placeholder:tracking-normal placeholder:text-muted-foreground focus-visible:border-brand-500 focus-visible:ring-4 focus-visible:ring-brand-500/15 aria-invalid:border-destructive aria-invalid:ring-4 aria-invalid:ring-destructive/10"
+          className="h-16 w-full rounded-xl border border-input bg-background px-4 text-xl font-semibold tracking-[0.18em] text-foreground outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-base placeholder:font-normal placeholder:tracking-normal placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15 aria-invalid:border-destructive aria-invalid:ring-4 aria-invalid:ring-destructive/10"
           onKeyDown={(event) => {
             // Biarkan shortcut (Ctrl/Cmd/Alt) dan tombol navigasi (Backspace, Tab, arrow, dll.)
             if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -148,7 +148,7 @@ export function AccessForm({ sessionId, onSuccess, className }: ParticipantFormP
           id="name"
           aria-invalid={Boolean(errors.name)}
           placeholder="Masukkan nama lengkap"
-          className="h-14 w-full rounded-xl border border-input bg-background px-4 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted-foreground focus-visible:border-brand-500 focus-visible:ring-4 focus-visible:ring-brand-500/15 aria-invalid:border-destructive aria-invalid:ring-4 aria-invalid:ring-destructive/10"
+          className="h-14 w-full rounded-xl border border-input bg-background px-4 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15 aria-invalid:border-destructive aria-invalid:ring-4 aria-invalid:ring-destructive/10"
         />
         {errors.name && (
           <div className="mt-2 text-xs font-semibold text-red-500">
@@ -178,7 +178,7 @@ export function AccessForm({ sessionId, onSuccess, className }: ParticipantFormP
           inputMode="numeric"
           autoComplete="off"
           placeholder="Masukkan nomor absen"
-          className="h-14 w-full rounded-xl border border-input bg-background px-4 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted-foreground focus-visible:border-brand-500 focus-visible:ring-4 focus-visible:ring-brand-500/15 aria-invalid:border-destructive aria-invalid:ring-4 aria-invalid:ring-destructive/10"
+          className="h-14 w-full rounded-xl border border-input bg-background px-4 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15 aria-invalid:border-destructive aria-invalid:ring-4 aria-invalid:ring-destructive/10"
           onKeyDown={(event) => {
             if (event.ctrlKey || event.metaKey || event.altKey) return;
             if (event.key.length > 1) return;
@@ -214,7 +214,7 @@ export function AccessForm({ sessionId, onSuccess, className }: ParticipantFormP
       </div>
 
       <Button
-        className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-0 bg-primary px-6 py-4 text-base font-extrabold text-primary-foreground shadow-md transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-0 bg-primary px-6 py-4 text-base font-extrabold text-primary-foreground shadow-md transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-60"
         type="submit"
         disabled={isSubmitting}
       >

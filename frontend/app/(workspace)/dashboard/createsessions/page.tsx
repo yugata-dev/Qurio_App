@@ -211,7 +211,7 @@ function CreateSessionsPage() {
         onSubmit={handleSubmit(handleSubmitSession)}
       >
         {/* Panel detail sesi. */}
-        <Card className="rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none">
+        <Card className="rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none">
           <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
             <CardTitle className="text-base font-semibold text-foreground">
               Detail Sesi
@@ -251,7 +251,7 @@ function CreateSessionsPage() {
                     <span className="block text-sm font-semibold text-foreground">
                       Sesi Quiz
                     </span>
-                    <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                    <span className="mt-1 block text-xs leading-relaxed text-neutral-600">
                       Ada nilai. Cocok untuk ujian, pre-test, atau kuis
                       penilaian. Hanya bisa berisi soal quiz.
                     </span>
@@ -282,7 +282,7 @@ function CreateSessionsPage() {
                     <span className="block text-sm font-semibold text-foreground">
                       Sesi Interaktif
                     </span>
-                    <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                    <span className="mt-1 block text-xs leading-relaxed text-neutral-600">
                       Tanpa nilai. Cocok untuk diskusi, brainstorming, atau ice
                       breaker. Bisa berisi wordcloud, tanya jawab, dan polling.
                     </span>
@@ -350,7 +350,7 @@ function CreateSessionsPage() {
         </Card>
 
         {/* Panel pertanyaan pertama. */}
-        <Card className="rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none">
+        <Card className="rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none">
           <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
             <CardTitle className="text-base font-semibold text-foreground">
               Pertanyaan Pertama
@@ -441,7 +441,7 @@ function CreateSessionsPage() {
                 <div className="flex flex-col gap-2">
                   {fields.map((field, index) => (
                     <div key={field.id} className="flex items-center gap-2">
-                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-muted text-xs font-bold text-muted-foreground">
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-muted text-xs font-bold text-neutral-600">
                         {index + 1}
                       </span>
                       <Input

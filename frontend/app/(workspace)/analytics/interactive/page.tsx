@@ -16,7 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getSessionList, type SessionListItem } from "@/lib/api";
 
 const summaryCardClass =
-  "rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none";
+  "rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none";
 
 // Komponen ini hanya mengatur tampilan daftar; data sesi tetap dikelola oleh halaman utama.
 function SessionListContent({

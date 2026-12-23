@@ -79,7 +79,7 @@ export default function QaPollPage() {
                     <button
                       type="button"
                       onClick={() => markAsAnswered(item.id)}
-                      className={`rounded-full border px-3 py-1.5 text-xs ${item.answered ? "border-green-200 bg-green-100 text-green-700 dark:border-green-800 dark:bg-green-950 dark:text-green-300" : "border-border bg-muted text-muted-foreground hover:bg-accent"}`}
+                      className={`rounded-full border px-3 py-1.5 text-xs ${item.answered ? "border-green-200 bg-green-100 text-green-700 dark:border-green-800 dark:bg-green-950 dark:text-green-300" : "border-border bg-muted text-neutral-600 hover:bg-accent"}`}
                     >
                       {item.answered ? "Answered" : "Mark as answered"}
                     </button>

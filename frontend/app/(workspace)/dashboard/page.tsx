@@ -276,7 +276,7 @@ function DashboardPage() {
         {overviewItems.map(({ label, value, detail }) => (
           <Card
             key={label}
-            className="rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none"
+            className="rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none"
           >
             <CardHeader className="p-5 pb-0">
               <CardTitle className="text-[13px] font-medium text-muted-foreground">
@@ -294,7 +294,7 @@ function DashboardPage() {
       </div>
 
       {/* Panel daftar sesi aktif. */}
-      <Card className="mt-6 rounded-[20px] border-border py-0 shadow-[0_8px_24px_rgb(15_23_42/0.05)] dark:shadow-none">
+      <Card className="mt-6 rounded-[20px] border-border py-0 shadow-[0_8px_24px] shadow-slate-900/5 dark:shadow-none">
         <CardContent className="flex flex-col p-5 sm:p-6">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>

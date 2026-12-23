@@ -240,7 +240,7 @@ function DashboardPreview() {
         ];
 
   return (
-    <div className="mt-14 overflow-hidden rounded-3xl border border-border bg-card shadow-[0_2px_4px_rgba(15,23,42,0.04),0_32px_64px_-24px_rgba(59,91,255,0.2)] sm:mt-16">
+    <div className="mt-14 overflow-hidden rounded-3xl border border-border bg-card shadow-[0_2px_4px_color-mix(in_oklch,var(--color-slate-900)_4%,transparent),0_32px_64px_-24px_color-mix(in_oklch,var(--color-brand-700)_20%,transparent)] sm:mt-16">
       <div className="flex min-h-12 items-center justify-between gap-3 border-b border-border bg-secondary/60 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-2" aria-hidden="true">
           <span className="size-2.5 rounded-full bg-rose-300" />
@@ -261,13 +261,13 @@ function DashboardPreview() {
             height={37}
             className="mb-6 h-8 w-auto object-contain object-left"
           />
-          <span className="mb-5 flex min-h-10 items-center justify-center rounded-lg bg-brand-500 px-2 text-xs font-semibold text-white">
+          <span className="mb-5 flex min-h-10 items-center justify-center rounded-lg bg-primary px-2 text-xs font-semibold text-white">
             + Buat Sesi Baru
           </span>
-          <p className="mb-2 px-2 text-xs font-semibold text-[#64728d]">
+          <p className="mb-2 px-2 text-xs font-semibold text-slate-500">
             Workspace
           </p>
-          <div className="space-y-1 text-xs font-medium text-[#64728b]">
+          <div className="space-y-1 text-xs font-medium text-slate-500">
             <span className="flex min-h-9 items-center gap-2 rounded-lg px-2.5">
               <IconLayoutGrid className="size-4" />
               Dashboard
@@ -276,7 +276,7 @@ function DashboardPreview() {
               <IconList className="size-4" />
               Session List
             </span>
-            <span className="flex min-h-9 items-center gap-2 rounded-lg bg-brand-500 px-2.5 font-semibold text-white">
+            <span className="flex min-h-9 items-center gap-2 rounded-lg bg-sidebar-primary px-2.5 font-semibold text-white">
               <IconTrendingUp className="size-4" />
               Analytics
             </span>
@@ -334,7 +334,7 @@ function DashboardPreview() {
                 onClick={() => setActiveTab(tab)}
                 onKeyDown={handleTabKeyDown}
                 className={cn(
-                  "-mb-px inline-flex min-h-11 items-center border-b-2 px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:px-4 sm:text-sm",
+                  "-mb-px inline-flex min-h-11 items-center border-b-2 px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-4 sm:text-sm",
                   activeTab === tab
                     ? "border-primary text-foreground"
                     : "border-transparent text-muted-foreground hover:text-foreground",
@@ -595,7 +595,7 @@ export default function App() {
           </a>
           <nav
             aria-label="Navigasi utama"
-            className="hidden md:mx-auto md:flex md:items-center md:gap-9 md:text-sm md:font-semibold md:text-muted-foreground [&_a]:rounded-md [&_a]:py-2 [&_a]:transition-colors [&_a]:duration-200 [&_a:hover]:text-brand-700 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-brand-500"
+            className="hidden md:mx-auto md:flex md:items-center md:gap-9 md:text-sm md:font-semibold md:text-muted-foreground [&_a]:rounded-md [&_a]:py-2 [&_a]:transition-colors [&_a]:duration-200 [&_a:hover]:text-brand-700 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-primary"
           >
             <a href="#features">Fitur</a>
             <a href="#modes">Cara Kerja</a>
@@ -604,7 +604,7 @@ export default function App() {
           </nav>
           <button
             type="button"
-            className="grid size-11 shrink-0 place-items-center rounded-xl border border-border text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:hidden"
+            className="grid size-11 shrink-0 place-items-center rounded-xl border border-border text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
             aria-label={
               mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
             }
@@ -620,20 +620,20 @@ export default function App() {
           </button>
           <div className="hidden items-center gap-1 sm:gap-2 md:flex">
             <Link
-              className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-2 text-sm font-semibold text-foreground transition-colors hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:px-3"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-2 text-sm font-semibold text-foreground transition-colors hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-3"
               href="/login"
             >
               <span>Masuk</span>
             </Link>
             <Link
-              className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-brand-500 px-2.5 py-2.5 text-xs font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_6px_16px_-6px_rgba(59,91,255,0.55)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-[0_10px_24px_-8px_rgba(59,91,255,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-4 sm:text-sm"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-primary px-2.5 py-2.5 text-xs font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_6px_16px_-6px_color-mix(in_oklch,var(--color-brand-700)_55%,transparent)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-[0_10px_24px_-8px_color-mix(in_oklch,var(--color-brand-700)_60%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-4 sm:text-sm"
               href="/register"
             >
               <span>Daftar Gratis</span>
             </Link>
             <button
               type="button"
-              className="grid size-11 shrink-0 place-items-center rounded-xl border-0 bg-transparent text-foreground transition-colors hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:hidden"
+              className="grid size-11 shrink-0 place-items-center rounded-xl border-0 bg-transparent text-foreground transition-colors hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
               aria-label={
                 mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
               }
@@ -671,7 +671,7 @@ export default function App() {
               key={href}
               href={href}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-brand-500"
+              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-primary"
             >
               {label}
             </a>
@@ -687,7 +687,7 @@ export default function App() {
             <Link
               href="/register"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-bold text-white hover:bg-brand-600"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-bold text-white hover:bg-brand-800"
             >
               Daftar Gratis
             </Link>
@@ -733,7 +733,7 @@ export default function App() {
           >
             {/* 1 - Word Cloud */}
             <div
-              className="qurio-float absolute top-[12%] left-[5%] rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.45)] dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:shadow-[0_8px_24px_-12px_rgba(16,185,129,0.25)]"
+              className="qurio-float absolute top-[12%] left-[5%] rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-emerald-500)_45%,transparent)] dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-emerald-500)_25%,transparent)]"
               style={floatStyle(-4, 5)}
             >
               <p className="text-xl font-bold leading-tight text-emerald-800 dark:text-emerald-200">
@@ -746,7 +746,7 @@ export default function App() {
 
             {/* 2 - Q&A */}
             <div
-              className="qurio-float absolute top-[16%] right-[5%] max-w-[230px] rounded-2xl border border-purple-200 bg-purple-50 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(147,51,234,0.4)] dark:border-purple-800/70 dark:bg-purple-950/40 dark:shadow-[0_8px_24px_-12px_rgba(147,51,234,0.25)]"
+              className="qurio-float absolute top-[16%] right-[5%] max-w-[230px] rounded-2xl border border-purple-200 bg-purple-50 px-4 py-3 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-purple-600)_40%,transparent)] dark:border-purple-800/70 dark:bg-purple-950/40 dark:shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-purple-600)_25%,transparent)]"
               style={floatStyle(3, 6, 0.5)}
             >
               <div className="flex items-start gap-2">
@@ -764,7 +764,7 @@ export default function App() {
 
             {/* 3 - Quiz */}
             <div
-              className="qurio-float absolute bottom-[20%] left-[8%] rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(59,130,246,0.45)] dark:border-blue-800/70 dark:bg-blue-950/40 dark:shadow-[0_8px_24px_-12px_rgba(59,130,246,0.25)]"
+              className="qurio-float absolute bottom-[20%] left-[8%] rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-blue-500)_45%,transparent)] dark:border-blue-800/70 dark:bg-blue-950/40 dark:shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-blue-500)_25%,transparent)]"
               style={floatStyle(2, 5.5, 1)}
             >
               <div className="flex items-center gap-2">
@@ -782,7 +782,7 @@ export default function App() {
 
             {/* 4 - Polling */}
             <div
-              className="qurio-float absolute bottom-[16%] right-[8%] rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(245,158,11,0.45)] dark:border-amber-800/70 dark:bg-amber-950/40 dark:shadow-[0_8px_24px_-12px_rgba(245,158,11,0.25)]"
+              className="qurio-float absolute bottom-[16%] right-[8%] rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-amber-500)_45%,transparent)] dark:border-amber-800/70 dark:bg-amber-950/40 dark:shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-amber-500)_25%,transparent)]"
               style={floatStyle(-3, 6.5, 1.5)}
             >
               <div className="mb-1.5 flex items-center gap-2">
@@ -801,7 +801,7 @@ export default function App() {
 
             {/* 5 - Siswa */}
             <div
-              className="qurio-float absolute top-[42%] left-[3%] rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(244,63,94,0.4)] dark:border-rose-800/70 dark:bg-rose-950/40 dark:shadow-[0_8px_24px_-12px_rgba(244,63,94,0.25)]"
+              className="qurio-float absolute top-[42%] left-[3%] rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-rose-500)_40%,transparent)] dark:border-rose-800/70 dark:bg-rose-950/40 dark:shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-rose-500)_25%,transparent)]"
               style={floatStyle(5, 5.2, 0.8)}
             >
               <div className="flex items-center gap-2">
@@ -819,7 +819,7 @@ export default function App() {
 
             {/* 6 - Status live */}
             <div
-              className="qurio-float absolute top-[40%] right-[3%] rounded-2xl border border-border bg-background border-white px-4 py-3 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.25)] dark:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]"
+              className="qurio-float absolute top-[40%] right-[3%] rounded-2xl border border-border bg-background border-white px-4 py-3 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-slate-900)_25%,transparent)] dark:shadow-[0_8px_24px_-12px] dark:shadow-black/60"
               style={floatStyle(-2, 4.8, 1.2)}
             >
               <div className="flex items-center gap-2">
@@ -840,7 +840,7 @@ export default function App() {
             aria-hidden="true"
           >
             <div
-              className="qurio-float absolute left-[2%] top-[3%] w-[44%] rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-2 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.45)] dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:shadow-[0_8px_24px_-12px_rgba(16,185,129,0.25)] sm:left-[5%] sm:w-auto sm:px-4 sm:py-3"
+              className="qurio-float absolute left-[2%] top-[3%] w-[44%] rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-2 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-emerald-500)_45%,transparent)] dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-emerald-500)_25%,transparent)] sm:left-[5%] sm:w-auto sm:px-4 sm:py-3"
               style={floatStyle(-4, 5)}
             >
               <p className="text-sm font-bold leading-tight text-emerald-800 dark:text-emerald-200 sm:text-base">
@@ -852,7 +852,7 @@ export default function App() {
             </div>
 
             <div
-              className="qurio-float absolute right-[2%] top-[3%] w-[48%] rounded-2xl border border-purple-200 bg-purple-50 px-2.5 py-2 shadow-[0_8px_24px_-12px_rgba(147,51,234,0.4)] dark:border-purple-800/70 dark:bg-purple-950/40 dark:shadow-[0_8px_24px_-12px_rgba(147,51,234,0.25)] sm:right-[5%] sm:w-auto sm:max-w-[230px] sm:px-4 sm:py-3"
+              className="qurio-float absolute right-[2%] top-[3%] w-[48%] rounded-2xl border border-purple-200 bg-purple-50 px-2.5 py-2 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-purple-600)_40%,transparent)] dark:border-purple-800/70 dark:bg-purple-950/40 dark:shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-purple-600)_25%,transparent)] sm:right-[5%] sm:w-auto sm:max-w-[230px] sm:px-4 sm:py-3"
               style={floatStyle(3, 6, 0.5)}
             >
               <div className="flex items-start gap-1.5 sm:gap-2">
@@ -869,7 +869,7 @@ export default function App() {
             </div>
 
             <div
-              className="qurio-float absolute bottom-[16%] left-[2%] w-[46%] rounded-2xl border border-rose-200 bg-rose-50 px-2.5 py-2 shadow-[0_8px_24px_-12px_rgba(244,63,94,0.4)] dark:border-rose-800/70 dark:bg-rose-950/40 dark:shadow-[0_8px_24px_-12px_rgba(244,63,94,0.25)] sm:bottom-[20%] sm:left-[5%] sm:w-auto sm:px-4 sm:py-3"
+              className="qurio-float absolute bottom-[16%] left-[2%] w-[46%] rounded-2xl border border-rose-200 bg-rose-50 px-2.5 py-2 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-rose-500)_40%,transparent)] dark:border-rose-800/70 dark:bg-rose-950/40 dark:shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-rose-500)_25%,transparent)] sm:bottom-[20%] sm:left-[5%] sm:w-auto sm:px-4 sm:py-3"
               style={floatStyle(5, 5.2, 0.8)}
             >
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -886,7 +886,7 @@ export default function App() {
             </div>
 
             <div
-              className="qurio-float absolute bottom-[16%] right-[2%] w-[46%] rounded-2xl border border-border bg-background px-2.5 py-2 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.25)] dark:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)] sm:bottom-[20%] sm:right-[5%] sm:w-auto sm:px-4 sm:py-3"
+              className="qurio-float absolute bottom-[16%] right-[2%] w-[46%] rounded-2xl border border-border bg-background px-2.5 py-2 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-slate-900)_25%,transparent)] dark:shadow-[0_8px_24px_-12px] dark:shadow-black/60 sm:bottom-[20%] sm:right-[5%] sm:w-auto sm:px-4 sm:py-3"
               style={floatStyle(-2, 4.8, 1.2)}
             >
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -901,7 +901,7 @@ export default function App() {
             </div>
 
             <div
-              className="qurio-float absolute bottom-[3%] left-[4%] rounded-2xl border border-blue-200 bg-blue-50 px-3 py-2 shadow-[0_8px_24px_-12px_rgba(59,130,246,0.45)] dark:border-blue-800/70 dark:bg-blue-950/40 dark:shadow-[0_8px_24px_-12px_rgba(59,130,246,0.25)] sm:bottom-[5%] sm:left-[8%] sm:px-4 sm:py-3"
+              className="qurio-float absolute bottom-[3%] left-[4%] rounded-2xl border border-blue-200 bg-blue-50 px-3 py-2 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-blue-500)_45%,transparent)] dark:border-blue-800/70 dark:bg-blue-950/40 dark:shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-blue-500)_25%,transparent)] sm:bottom-[5%] sm:left-[8%] sm:px-4 sm:py-3"
               style={floatStyle(2, 5.5, 1)}
             >
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -918,7 +918,7 @@ export default function App() {
             </div>
 
             <div
-              className="qurio-float absolute bottom-[3%] right-[4%] rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 shadow-[0_8px_24px_-12px_rgba(245,158,11,0.45)] dark:border-amber-800/70 dark:bg-amber-950/40 dark:shadow-[0_8px_24px_-12px_rgba(245,158,11,0.25)] sm:bottom-[5%] sm:right-[8%] sm:px-4 sm:py-3"
+              className="qurio-float absolute bottom-[3%] right-[4%] rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-amber-500)_45%,transparent)] dark:border-amber-800/70 dark:bg-amber-950/40 dark:shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--color-amber-500)_25%,transparent)] sm:bottom-[5%] sm:right-[8%] sm:px-4 sm:py-3"
               style={floatStyle(-3, 6.5, 1.5)}
             >
               <div className="mb-1 flex items-center gap-1.5 sm:mb-1.5 sm:gap-2">
@@ -957,14 +957,14 @@ export default function App() {
               <div className="mt-4 grid w-full grid-cols-2 items-stretch gap-2 sm:mt-7 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-4">
                 <Link
                   href="/register"
-                  className="inline-flex min-h-12 items-center justify-center gap-1 rounded-xl bg-brand-500 px-2 py-3 text-[13px] font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_10px_24px_-8px_rgba(59,91,255,0.6)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:gap-2 sm:px-6 sm:text-sm"
+                  className="inline-flex min-h-12 items-center justify-center gap-1 rounded-xl bg-primary px-2 py-3 text-[13px] font-bold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_10px_24px_-8px_color-mix(in_oklch,var(--color-brand-700)_60%,transparent)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:gap-2 sm:px-6 sm:text-sm"
                 >
                   Buat Sesi Gratis
                   <IconArrowRight className="size-4" />
                 </Link>
                 <a
                   href="#modes"
-                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-background px-2 py-3 text-[13px] font-bold text-brand-700 shadow-sm transition-colors duration-200 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:px-6 sm:text-sm"
+                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-background px-2 py-3 text-[13px] font-bold text-brand-700 shadow-sm transition-colors duration-200 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-6 sm:text-sm"
                 >
                   Lihat Cara Kerja
                 </a>
@@ -1028,7 +1028,7 @@ export default function App() {
             <h2 className="m-0 mb-4 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
               Sudah punya kode kelas?
             </h2>
-            <p className="m-0 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="m-0 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
               Masukkan kode akses, nama, dan nomor absen untuk langsung masuk ke
               ruang kelas. Tanpa akun, tanpa aplikasi.
             </p>
@@ -1051,8 +1051,8 @@ export default function App() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featureCards.map(([Icon, title, copy]) => (
               <article key={title} className="h-full">
-                <Card className="group h-full gap-0 border-border bg-card p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_20px_40px_-16px_rgba(59,91,255,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                  <span className="mb-6 grid size-14 place-items-center rounded-2xl bg-brand-50 text-primary ring-1 ring-brand-100 transition-colors duration-300 group-hover:bg-brand-500 group-hover:text-white group-hover:ring-brand-500">
+                <Card className="group h-full gap-0 border-border bg-card p-7 shadow-[0_1px_2px_color-mix(in_oklch,var(--color-slate-900)_4%,transparent),0_12px_32px_-16px_color-mix(in_oklch,var(--color-slate-900)_18%,transparent)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_1px_2px_color-mix(in_oklch,var(--color-slate-900)_4%,transparent),0_20px_40px_-16px_color-mix(in_oklch,var(--color-brand-700)_28%,transparent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <span className="mb-6 grid size-14 place-items-center rounded-2xl bg-brand-50 text-primary ring-1 ring-brand-100 transition-colors duration-300 group-hover:bg-brand-700 group-hover:text-white group-hover:ring-brand-700">
                     <Icon className="size-7" />
                   </span>
                   <CardHeader className="p-0">
@@ -1101,11 +1101,12 @@ export default function App() {
             eyebrow="4 INTERAKSI UTAMA"
             title="Interaksi yang membuat kelas hidup."
             description="Bangun sinyal pemahaman dari setiap suara di kelas."
+            className="[&_p]:text-neutral-600"
           />
 
           <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {/* Word Cloud */}
-            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)] sm:p-7">
+            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_color-mix(in_oklch,var(--color-slate-900)_4%,transparent),0_12px_32px_-16px_color-mix(in_oklch,var(--color-slate-900)_18%,transparent)] sm:p-7">
               <span className="mb-5 block text-xs font-extrabold tracking-[0.12em] text-primary">
                 01
               </span>
@@ -1123,13 +1124,13 @@ export default function App() {
                   <em className="text-[26px] not-italic text-indigo-500">
                     Seru
                   </em>
-                  <strong className="text-lg text-emerald-600">
+                  <strong className="text-lg text-emerald-700">
                     Eksperimen
                   </strong>
                   <span className="text-[15px] text-muted-foreground">
                     Berani
                   </span>
-                  <i className="text-xl not-italic text-teal-600">Ide</i>
+                  <i className="text-xl not-italic text-teal-700">Ide</i>
                   <small className="text-sm text-muted-foreground">
                     Diskusi
                   </small>
@@ -1138,7 +1139,7 @@ export default function App() {
             </Card>
 
             {/* Q&A */}
-            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)] sm:p-7">
+            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_color-mix(in_oklch,var(--color-slate-900)_4%,transparent),0_12px_32px_-16px_color-mix(in_oklch,var(--color-slate-900)_18%,transparent)] sm:p-7">
               <span className="mb-5 block text-xs font-extrabold tracking-[0.12em] text-primary">
                 02
               </span>
@@ -1185,7 +1186,7 @@ export default function App() {
             </Card>
 
             {/* Quiz */}
-            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)] sm:p-7">
+            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_color-mix(in_oklch,var(--color-slate-900)_4%,transparent),0_12px_32px_-16px_color-mix(in_oklch,var(--color-slate-900)_18%,transparent)] sm:p-7">
               <span className="mb-5 block text-xs font-extrabold tracking-[0.12em] text-primary">
                 03
               </span>
@@ -1223,7 +1224,7 @@ export default function App() {
             </Card>
 
             {/* Polling */}
-            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)] sm:p-7">
+            <Card className="h-full gap-0 border-border bg-card p-6 shadow-[0_1px_2px_color-mix(in_oklch,var(--color-slate-900)_4%,transparent),0_12px_32px_-16px_color-mix(in_oklch,var(--color-slate-900)_18%,transparent)] sm:p-7">
               <span className="mb-5 block text-xs font-extrabold tracking-[0.12em] text-primary">
                 04
               </span>
@@ -1259,7 +1260,7 @@ export default function App() {
                             className={cn(
                               "h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none",
                               city === "Jakarta"
-                                ? "bg-brand-500"
+                                ? "bg-primary"
                                 : "bg-brand-300",
                             )}
                             style={{ width: `${percent}%` }}
@@ -1303,10 +1304,10 @@ export default function App() {
               {steps.map(([num, title, copy]) => (
                 <Card
                   key={num}
-                  className="relative z-10 gap-0 rounded-3xl border-border px-8 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.18)]"
+                  className="relative z-10 gap-0 rounded-3xl border-border px-8 text-center shadow-[0_1px_2px_color-mix(in_oklch,var(--color-slate-900)_4%,transparent),0_12px_32px_-16px_color-mix(in_oklch,var(--color-slate-900)_18%,transparent)]"
                   style={{ paddingTop: 40, paddingBottom: 40 }}
                 >
-                  <span className="mx-auto mb-7 grid size-16 place-items-center rounded-2xl bg-primary text-2xl font-extrabold text-primary-foreground shadow-[0_10px_24px_-8px_rgba(59,91,255,0.55)]">
+                  <span className="mx-auto mb-7 grid size-16 place-items-center rounded-2xl bg-primary text-2xl font-extrabold text-primary-foreground shadow-[0_10px_24px_-8px_color-mix(in_oklch,var(--color-brand-700)_55%,transparent)]">
                     {num}
                   </span>
                   <h3 className="m-0 mb-2 text-xl font-bold tracking-tight">
@@ -1335,7 +1336,7 @@ export default function App() {
                 key={question}
                 className="group rounded-2xl border border-border bg-card px-5 shadow-sm transition-colors open:border-brand-200 open:shadow-md"
               >
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-[15px] font-semibold text-foreground marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500 [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-[15px] font-semibold text-foreground marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
                   {question}
                   <IconChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
                 </summary>
@@ -1351,7 +1352,7 @@ export default function App() {
       {/* ========================== CTA UNTUK GURU ====================== */}
       <section id="daftar-guru" className="bg-audience-section py-20 sm:py-24">
         <div className="mx-auto w-full max-w-6xl px-6">
-          <div className="relative overflow-hidden rounded-3xl bg-brand-600 px-6 py-14 text-center shadow-[0_32px_64px_-24px_rgba(59,91,255,0.55)] sm:px-12 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:text-left">
+          <div className="relative overflow-hidden rounded-3xl bg-brand-700 px-6 py-14 text-center shadow-[0_32px_64px_-24px_color-mix(in_oklch,var(--color-brand-700)_55%,transparent)] sm:px-12 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:text-left">
             <div
               className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-white/10 blur-2xl"
               aria-hidden="true"

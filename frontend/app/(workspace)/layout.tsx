@@ -85,7 +85,7 @@ function DashboardLayout({ children }: { children: React.ReactNode }) {
                 className={cn(
                   "flex h-[42px] items-center gap-3 rounded-xl px-4 text-sm font-semibold transition-colors",
                   active
-                    ? "bg-primary text-primary-foreground"
+                    ? "bg-sidebar-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-sidebar-accent",
                 )}
               >
@@ -206,7 +206,7 @@ function DashboardLayout({ children }: { children: React.ReactNode }) {
                     className={cn(
                       "flex h-[42px] items-center gap-3 rounded-xl px-4 text-sm font-semibold transition-colors",
                       active
-                        ? "bg-primary text-primary-foreground"
+                        ? "bg-sidebar-primary text-primary-foreground"
                         : "text-muted-foreground hover:bg-sidebar-accent",
                     )}
                   >

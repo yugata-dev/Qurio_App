@@ -10,7 +10,7 @@ export default function NotFound() {
         <Link
           href="/"
           aria-label="Qurio — kembali ke halaman utama"
-          className="mx-auto flex w-fit items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500"
+          className="mx-auto flex w-fit items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           draggable={false}
         >
           <Image
@@ -24,7 +24,7 @@ export default function NotFound() {
           />
         </Link>
 
-        <p className="m-0 text-7xl font-extrabold tracking-[-0.07em] text-brand-500 sm:text-8xl">
+        <p className="m-0 text-7xl font-extrabold tracking-[-0.07em] text-primary sm:text-8xl">
           404
         </p>
         <h1 className="text-balance text-2xl font-bold tracking-[-0.03em] sm:text-3xl">
@@ -47,7 +47,7 @@ export default function NotFound() {
           Butuh mulai lagi?{" "}
           <Link
             href="/"
-            className="font-semibold text-brand-700 underline decoration-brand-200 underline-offset-4 transition-colors hover:text-brand-500"
+            className="font-semibold text-brand-700 underline decoration-brand-200 underline-offset-4 transition-colors hover:text-primary"
           >
             Kunjungi halaman utama
           </Link>
